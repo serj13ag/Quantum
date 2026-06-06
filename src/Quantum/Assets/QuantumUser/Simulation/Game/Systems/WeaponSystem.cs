@@ -37,7 +37,7 @@ namespace Quantum.QuantumUser.Simulation.Game.Systems
 
             dir = dir.Normalized;
 
-            var origin = filter.Transform->Position;
+            var origin = filter.Transform->Position + dir * filter.Weapon->RaycastOffset;
             var hit = f.Physics2D.Raycast(origin, dir, filter.Weapon->Range);
 
             f.Events.Shoot(filter.Entity, origin, dir, filter.Weapon->Range);

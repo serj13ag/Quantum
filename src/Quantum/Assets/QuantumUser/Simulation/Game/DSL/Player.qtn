@@ -18,4 +18,5 @@ component PlayerWeapon
     FP Cooldown;
     FP Range;
     FP Damage;
+    FP RaycastOffset;
 }

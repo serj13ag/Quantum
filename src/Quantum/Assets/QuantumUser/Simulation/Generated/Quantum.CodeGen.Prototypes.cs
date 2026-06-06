@@ -162,6 +162,7 @@ namespace Quantum.Prototypes {
     public FP Cooldown;
     public FP Range;
     public FP Damage;
+    public FP RaycastOffset;
     partial void MaterializeUser(Frame frame, ref Quantum.PlayerWeapon result, in PrototypeMaterializationContext context);
     public override Boolean AddToEntity(FrameBase f, EntityRef entity, in PrototypeMaterializationContext context) {
         Quantum.PlayerWeapon component = default;
@@ -173,6 +174,7 @@ namespace Quantum.Prototypes {
         result.Cooldown = this.Cooldown;
         result.Range = this.Range;
         result.Damage = this.Damage;
+        result.RaycastOffset = this.RaycastOffset;
         MaterializeUser(frame, ref result, in context);
     }
   }

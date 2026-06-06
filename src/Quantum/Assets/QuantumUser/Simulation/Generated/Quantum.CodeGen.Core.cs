@@ -729,7 +729,7 @@ namespace Quantum {
   }
   [StructLayout(LayoutKind.Explicit)]
   public unsafe partial struct PlayerWeapon : Quantum.IComponent {
-    public const Int32 SIZE = 32;
+    public const Int32 SIZE = 40;
     public const Int32 ALIGNMENT = 8;
     [FieldOffset(16)]
     public FP FireRate;
@@ -739,6 +739,8 @@ namespace Quantum {
     public FP Range;
     [FieldOffset(8)]
     public FP Damage;
+    [FieldOffset(32)]
+    public FP RaycastOffset;
     public override readonly Int32 GetHashCode() {
       unchecked { 
         var hash = 7351;
@@ -746,6 +748,7 @@ namespace Quantum {
         hash = hash * 31 + Cooldown.GetHashCode();
         hash = hash * 31 + Range.GetHashCode();
         hash = hash * 31 + Damage.GetHashCode();
+        hash = hash * 31 + RaycastOffset.GetHashCode();
         return hash;
       }
     }
@@ -755,6 +758,7 @@ namespace Quantum {
         FP.Serialize(&p->Damage, serializer);
         FP.Serialize(&p->FireRate, serializer);
         FP.Serialize(&p->Range, serializer);
+        FP.Serialize(&p->RaycastOffset, serializer);
     }
   }
   public static unsafe partial class Constants {
