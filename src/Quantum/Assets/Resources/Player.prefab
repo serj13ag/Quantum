@@ -490,6 +490,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuantumUser.View.Game.PlayerViewComponent
   _gunModel: {fileID: 4698591501565327498}
+  _modelSprite: {fileID: 2221672097586955240}
+  _gunSprite: {fileID: 6342703825089410478}
 --- !u!114 &1086055376565323219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -801,7 +803,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6360532327573230045}
-  - component: {fileID: 3837355612827253368}
+  - component: {fileID: 451405436506468659}
   m_Layer: 0
   m_Name: LineView
   m_TagString: Untagged
@@ -825,7 +827,7 @@ Transform:
   - {fileID: 4255294598547918388}
   m_Father: {fileID: 2635584138211268617}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3837355612827253368
+--- !u!114 &451405436506468659
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -6,6 +6,8 @@ namespace QuantumUser.View.Game
     public class PlayerViewComponent : QuantumEntityViewComponent<GameViewContext>
     {
         [SerializeField] private Transform _gunModel;
+        [SerializeField] private SpriteRenderer _modelSprite;
+        [SerializeField] private SpriteRenderer _gunSprite;
 
         public override void OnActivate(Frame frame)
         {
@@ -16,6 +18,8 @@ namespace QuantumUser.View.Game
             {
                 ViewContext.LocalPlayerTransform = transform;
             }
+
+            SetColors(playerLink.PlayerRef);
         }
 
         public override void OnUpdateView()
@@ -37,6 +41,13 @@ namespace QuantumUser.View.Game
 
             var angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
             _gunModel.rotation = Quaternion.Euler(0, 0, angle);
+        }
+
+        private void SetColors(PlayerRef playerRef)
+        {
+            var color = Helpers.ColorHelper.GetColorForPlayer(playerRef._index);
+            _modelSprite.color = color;
+            _gunSprite.color = color;
         }
     }
 }

@@ -17,6 +17,14 @@ namespace QuantumUser.View.Game
             QuantumEvent.Subscribe<EventShoot>(this, OnShoot);
         }
 
+        public override void OnActivate(Frame frame)
+        {
+            base.OnActivate(frame);
+
+            var playerLink = frame.Get<PlayerLink>(EntityRef);
+            SetColors(playerLink.PlayerRef);
+        }
+
         public override void OnUpdateView()
         {
             base.OnUpdateView();
@@ -35,6 +43,11 @@ namespace QuantumUser.View.Game
 
         private void OnShoot(EventShoot callback)
         {
+            if (callback.Shooter != EntityRef)
+            {
+                return;
+            }
+
             var origin = callback.Origin.ToUnityVector2();
             var dir = callback.Direction.ToUnityVector2();
 
@@ -46,6 +59,13 @@ namespace QuantumUser.View.Game
 
             _line.enabled = true;
             _timer = _duration;
+        }
+
+        private void SetColors(PlayerRef playerRef)
+        {
+            var color = Helpers.ColorHelper.GetColorForPlayer(playerRef._index);
+            _line.startColor = color;
+            _line.endColor = color;
         }
     }
 }
