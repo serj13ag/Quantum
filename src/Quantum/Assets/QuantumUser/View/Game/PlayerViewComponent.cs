@@ -7,11 +7,15 @@ namespace QuantumUser.View.Game
     {
         [SerializeField] private Transform _gunModel;
 
-        public override void OnInitialize()
+        public override void OnActivate(Frame frame)
         {
-            base.OnInitialize();
+            base.OnActivate(frame);
 
-            ViewContext.LocalPlayerTransform = transform;
+            var playerLink = frame.Get<PlayerLink>(EntityRef);
+            if (Game.PlayerIsLocal(playerLink.PlayerRef))
+            {
+                ViewContext.LocalPlayerTransform = transform;
+            }
         }
 
         public override void OnUpdateView()
