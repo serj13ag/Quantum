@@ -53,9 +53,11 @@ namespace Quantum.Prototypes {
   [Quantum.Prototypes.Prototype(typeof(Quantum.Input))]
   public unsafe partial class InputPrototype : StructPrototype {
     public FPVector2 Move;
+    public FPVector2 Aim;
     partial void MaterializeUser(Frame frame, ref Quantum.Input result, in PrototypeMaterializationContext context);
     public void Materialize(Frame frame, ref Quantum.Input result, in PrototypeMaterializationContext context = default) {
         result.Move = this.Move;
+        result.Aim = this.Aim;
         MaterializeUser(frame, ref result, in context);
     }
   }
@@ -71,6 +73,21 @@ namespace Quantum.Prototypes {
         return f.Set(entity, component) == SetResult.ComponentAdded;
     }
     public void Materialize(Frame frame, ref Quantum.Player result, in PrototypeMaterializationContext context = default) {
+        MaterializeUser(frame, ref result, in context);
+    }
+  }
+  [System.SerializableAttribute()]
+  [Quantum.Prototypes.Prototype(typeof(Quantum.PlayerAim))]
+  public unsafe partial class PlayerAimPrototype : ComponentPrototype<Quantum.PlayerAim> {
+    public FPVector2 Direction;
+    partial void MaterializeUser(Frame frame, ref Quantum.PlayerAim result, in PrototypeMaterializationContext context);
+    public override Boolean AddToEntity(FrameBase f, EntityRef entity, in PrototypeMaterializationContext context) {
+        Quantum.PlayerAim component = default;
+        Materialize((Frame)f, ref component, in context);
+        return f.Set(entity, component) == SetResult.ComponentAdded;
+    }
+    public void Materialize(Frame frame, ref Quantum.PlayerAim result, in PrototypeMaterializationContext context = default) {
+        result.Direction = this.Direction;
         MaterializeUser(frame, ref result, in context);
     }
   }

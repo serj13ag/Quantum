@@ -6,22 +6,44 @@ namespace QuantumUser.View.Game
 {
     public class GameInput : MonoBehaviour
     {
+        [SerializeField] private GameViewContext _gameViewContext;
+
         private void OnEnable()
         {
             QuantumCallback.Subscribe(this, (CallbackPollInput callback) => PollInput(callback));
         }
 
-        public void PollInput(CallbackPollInput callback)
+        private void PollInput(CallbackPollInput callback)
         {
-            Quantum.Input input = new Quantum.Input();
-
-            var move = new Vector2();
-            move.x = UnityEngine.Input.GetAxisRaw("Horizontal");
-            move.y = UnityEngine.Input.GetAxisRaw("Vertical");
-
-            input.Move = move.ToFPVector2();
+            var input = new Quantum.Input
+            {
+                Move = PollMove(),
+                Aim = PollAim(),
+            };
 
             callback.SetInput(input, DeterministicInputFlags.Repeatable);
+        }
+
+        private static FPVector2 PollMove()
+        {
+            var inputMove = new Vector2(UnityEngine.Input.GetAxisRaw("Horizontal"), UnityEngine.Input.GetAxisRaw("Vertical"));
+            return inputMove.ToFPVector2();
+        }
+
+        private FPVector2 PollAim()
+        {
+            var mouseScreen = UnityEngine.InputSystem.Mouse.current.position.ReadValue();
+            var mouseWorld = _gameViewContext.Camera.ScreenToWorldPoint(mouseScreen);
+            mouseWorld.z = 0f;
+
+            Vector2 aimDirection = mouseWorld - _gameViewContext.LocalPlayerTransform.position;
+
+            if (aimDirection.sqrMagnitude > 0.0001f)
+            {
+                aimDirection.Normalize();
+            }
+
+            return aimDirection.ToFPVector2();
         }
     }
 }

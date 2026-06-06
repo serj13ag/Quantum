@@ -6,3 +6,8 @@ component PlayerController
 {
     FP Speed;
 }
+
+component PlayerAim
+{
+    FPVector2 Direction;
+}
