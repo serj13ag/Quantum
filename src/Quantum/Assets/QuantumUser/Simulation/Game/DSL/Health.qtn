@@ -1,0 +1,9 @@
+component Health
+{
+    FP Current;
+    FP Max;
+}
+
+component Dead
+{
+}

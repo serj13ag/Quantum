@@ -52,7 +52,7 @@ namespace Quantum {
   public unsafe partial class Frame {
     public unsafe partial struct FrameEvents {
       static partial void GetEventTypeCountCodeGen(ref Int32 eventCount) {
-        eventCount = 1;
+        eventCount = 2;
       }
       static partial void GetParentEventIDCodeGen(Int32 eventID, ref Int32 parentEventID) {
         switch (eventID) {
@@ -61,8 +61,49 @@ namespace Quantum {
       }
       static partial void GetEventTypeCodeGen(Int32 eventID, ref System.Type result) {
         switch (eventID) {
+          case EventShoot.ID: result = typeof(EventShoot); return;
           default: break;
         }
+      }
+      public EventShoot Shoot(EntityRef Shooter, FPVector2 Origin, FPVector2 Direction, FP Range) {
+        var ev = _f.Context.AcquireEvent<EventShoot>(EventShoot.ID);
+        ev.Shooter = Shooter;
+        ev.Origin = Origin;
+        ev.Direction = Direction;
+        ev.Range = Range;
+        _f.AddEvent(ev);
+        return ev;
+      }
+    }
+  }
+  public unsafe partial class EventShoot : EventBase {
+    public new const Int32 ID = 1;
+    public EntityRef Shooter;
+    public FPVector2 Origin;
+    public FPVector2 Direction;
+    public FP Range;
+    protected EventShoot(Int32 id, EventFlags flags) : 
+        base(id, flags) {
+    }
+    public EventShoot() : 
+        base(1, EventFlags.Server|EventFlags.Client) {
+    }
+    public new QuantumGame Game {
+      get {
+        return (QuantumGame)base.Game;
+      }
+      set {
+        base.Game = value;
+      }
+    }
+    public override Int32 GetHashCode() {
+      unchecked {
+        var hash = 41;
+        hash = hash * 31 + Shooter.GetHashCode();
+        hash = hash * 31 + Origin.GetHashCode();
+        hash = hash * 31 + Direction.GetHashCode();
+        hash = hash * 31 + Range.GetHashCode();
+        return hash;
       }
     }
   }

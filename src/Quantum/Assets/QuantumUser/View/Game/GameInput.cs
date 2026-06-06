@@ -19,6 +19,7 @@ namespace QuantumUser.View.Game
             {
                 Move = PollMove(),
                 Aim = PollAim(),
+                Fire = PollFire(),
             };
 
             callback.SetInput(input, DeterministicInputFlags.Repeatable);
@@ -44,6 +45,11 @@ namespace QuantumUser.View.Game
             }
 
             return aimDirection.ToFPVector2();
+        }
+
+        private Button PollFire()
+        {
+            return UnityEngine.InputSystem.Mouse.current.leftButton.isPressed;
         }
     }
 }

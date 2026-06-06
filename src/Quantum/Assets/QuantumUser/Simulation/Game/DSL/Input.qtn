@@ -2,4 +2,5 @@ input
 {
     FPVector2 Move;
     FPVector2 Aim;
+    button Fire;
 }

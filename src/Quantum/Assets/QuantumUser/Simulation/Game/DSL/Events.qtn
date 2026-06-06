@@ -1,0 +1,7 @@
+event Shoot
+{
+    EntityRef Shooter;
+    FPVector2 Origin;
+    FPVector2 Direction;
+    FP Range;
+}

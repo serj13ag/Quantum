@@ -50,14 +50,48 @@ namespace Quantum.Prototypes {
   #endif //;
   
   [System.SerializableAttribute()]
+  [Quantum.Prototypes.Prototype(typeof(Quantum.Dead))]
+  public unsafe partial class DeadPrototype : ComponentPrototype<Quantum.Dead> {
+    [HideInInspector()]
+    public Int32 _empty_prototype_dummy_field_;
+    partial void MaterializeUser(Frame frame, ref Quantum.Dead result, in PrototypeMaterializationContext context);
+    public override Boolean AddToEntity(FrameBase f, EntityRef entity, in PrototypeMaterializationContext context) {
+        Quantum.Dead component = default;
+        Materialize((Frame)f, ref component, in context);
+        return f.Set(entity, component) == SetResult.ComponentAdded;
+    }
+    public void Materialize(Frame frame, ref Quantum.Dead result, in PrototypeMaterializationContext context = default) {
+        MaterializeUser(frame, ref result, in context);
+    }
+  }
+  [System.SerializableAttribute()]
+  [Quantum.Prototypes.Prototype(typeof(Quantum.Health))]
+  public unsafe partial class HealthPrototype : ComponentPrototype<Quantum.Health> {
+    public FP Current;
+    public FP Max;
+    partial void MaterializeUser(Frame frame, ref Quantum.Health result, in PrototypeMaterializationContext context);
+    public override Boolean AddToEntity(FrameBase f, EntityRef entity, in PrototypeMaterializationContext context) {
+        Quantum.Health component = default;
+        Materialize((Frame)f, ref component, in context);
+        return f.Set(entity, component) == SetResult.ComponentAdded;
+    }
+    public void Materialize(Frame frame, ref Quantum.Health result, in PrototypeMaterializationContext context = default) {
+        result.Current = this.Current;
+        result.Max = this.Max;
+        MaterializeUser(frame, ref result, in context);
+    }
+  }
+  [System.SerializableAttribute()]
   [Quantum.Prototypes.Prototype(typeof(Quantum.Input))]
   public unsafe partial class InputPrototype : StructPrototype {
     public FPVector2 Move;
     public FPVector2 Aim;
+    public Button Fire;
     partial void MaterializeUser(Frame frame, ref Quantum.Input result, in PrototypeMaterializationContext context);
     public void Materialize(Frame frame, ref Quantum.Input result, in PrototypeMaterializationContext context = default) {
         result.Move = this.Move;
         result.Aim = this.Aim;
+        result.Fire = this.Fire;
         MaterializeUser(frame, ref result, in context);
     }
   }
@@ -118,6 +152,27 @@ namespace Quantum.Prototypes {
     }
     public void Materialize(Frame frame, ref Quantum.PlayerLink result, in PrototypeMaterializationContext context = default) {
         result.PlayerRef = this.PlayerRef;
+        MaterializeUser(frame, ref result, in context);
+    }
+  }
+  [System.SerializableAttribute()]
+  [Quantum.Prototypes.Prototype(typeof(Quantum.PlayerWeapon))]
+  public unsafe partial class PlayerWeaponPrototype : ComponentPrototype<Quantum.PlayerWeapon> {
+    public FP FireRate;
+    public FP Cooldown;
+    public FP Range;
+    public FP Damage;
+    partial void MaterializeUser(Frame frame, ref Quantum.PlayerWeapon result, in PrototypeMaterializationContext context);
+    public override Boolean AddToEntity(FrameBase f, EntityRef entity, in PrototypeMaterializationContext context) {
+        Quantum.PlayerWeapon component = default;
+        Materialize((Frame)f, ref component, in context);
+        return f.Set(entity, component) == SetResult.ComponentAdded;
+    }
+    public void Materialize(Frame frame, ref Quantum.PlayerWeapon result, in PrototypeMaterializationContext context = default) {
+        result.FireRate = this.FireRate;
+        result.Cooldown = this.Cooldown;
+        result.Range = this.Range;
+        result.Damage = this.Damage;
         MaterializeUser(frame, ref result, in context);
     }
   }

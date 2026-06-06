@@ -11,3 +11,11 @@ component PlayerAim
 {
     FPVector2 Direction;
 }
+
+component PlayerWeapon
+{
+    FP FireRate;
+    FP Cooldown;
+    FP Range;
+    FP Damage;
+}
