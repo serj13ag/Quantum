@@ -1,0 +1,8 @@
+component Player
+{
+}
+
+component PlayerController
+{
+    FP Speed;
+}
