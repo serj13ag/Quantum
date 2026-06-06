@@ -19,8 +19,8 @@ MonoBehaviour:
   UserAsset:
     Id:
       Value: 0
-  Scene: Main
-  ScenePath: Assets/Scenes/Main.unity
+  Scene: Gameplay
+  ScenePath: Assets/Scenes/Gameplay.unity
   SceneGuid: 41a64cd7145bbab4fafcf88f153e5d9c
   WorldSize: 256
   BucketsCount: 16
