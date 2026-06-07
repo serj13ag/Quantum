@@ -54,6 +54,11 @@ namespace Quantum.QuantumUser.Simulation.Game.Systems
 
             var hitEntity = hit.Value.Entity;
 
+            if (f.Has<Dead>(hitEntity))
+            {
+                return;
+            }
+
             if (f.Unsafe.TryGetPointer<Health>(hitEntity, out var health))
             {
                 health->Current -= filter.Weapon->Damage;
@@ -67,6 +72,8 @@ namespace Quantum.QuantumUser.Simulation.Game.Systems
                     };
 
                     f.Set(hitEntity, respawn);
+
+                    f.Events.PlayerKilled(filter.Entity, hitEntity);
                 }
             }
         }

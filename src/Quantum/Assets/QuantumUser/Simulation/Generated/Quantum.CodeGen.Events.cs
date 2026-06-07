@@ -52,7 +52,7 @@ namespace Quantum {
   public unsafe partial class Frame {
     public unsafe partial struct FrameEvents {
       static partial void GetEventTypeCountCodeGen(ref Int32 eventCount) {
-        eventCount = 2;
+        eventCount = 3;
       }
       static partial void GetParentEventIDCodeGen(Int32 eventID, ref Int32 parentEventID) {
         switch (eventID) {
@@ -62,6 +62,7 @@ namespace Quantum {
       static partial void GetEventTypeCodeGen(Int32 eventID, ref System.Type result) {
         switch (eventID) {
           case EventShoot.ID: result = typeof(EventShoot); return;
+          case EventPlayerKilled.ID: result = typeof(EventPlayerKilled); return;
           default: break;
         }
       }
@@ -71,6 +72,13 @@ namespace Quantum {
         ev.Origin = Origin;
         ev.Direction = Direction;
         ev.Range = Range;
+        _f.AddEvent(ev);
+        return ev;
+      }
+      public EventPlayerKilled PlayerKilled(EntityRef Killer, EntityRef Victim) {
+        var ev = _f.Context.AcquireEvent<EventPlayerKilled>(EventPlayerKilled.ID);
+        ev.Killer = Killer;
+        ev.Victim = Victim;
         _f.AddEvent(ev);
         return ev;
       }
@@ -103,6 +111,33 @@ namespace Quantum {
         hash = hash * 31 + Origin.GetHashCode();
         hash = hash * 31 + Direction.GetHashCode();
         hash = hash * 31 + Range.GetHashCode();
+        return hash;
+      }
+    }
+  }
+  public unsafe partial class EventPlayerKilled : EventBase {
+    public new const Int32 ID = 2;
+    public EntityRef Killer;
+    public EntityRef Victim;
+    protected EventPlayerKilled(Int32 id, EventFlags flags) : 
+        base(id, flags) {
+    }
+    public EventPlayerKilled() : 
+        base(2, EventFlags.Server|EventFlags.Client) {
+    }
+    public new QuantumGame Game {
+      get {
+        return (QuantumGame)base.Game;
+      }
+      set {
+        base.Game = value;
+      }
+    }
+    public override Int32 GetHashCode() {
+      unchecked {
+        var hash = 43;
+        hash = hash * 31 + Killer.GetHashCode();
+        hash = hash * 31 + Victim.GetHashCode();
         return hash;
       }
     }

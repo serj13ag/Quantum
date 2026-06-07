@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Quantum;
 using UnityEngine;
 
@@ -7,5 +8,7 @@ namespace QuantumUser.View.Game
     {
         public Camera Camera;
         public Transform LocalPlayerTransform;
+
+        public Dictionary<PlayerRef, string> Nicknames = new Dictionary<PlayerRef, string>();
     }
 }

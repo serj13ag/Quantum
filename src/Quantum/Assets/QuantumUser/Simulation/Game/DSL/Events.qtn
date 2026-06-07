@@ -5,3 +5,9 @@ event Shoot
     FPVector2 Direction;
     FP Range;
 }
+
+event PlayerKilled
+{
+    EntityRef Killer;
+    EntityRef Victim;
+}
