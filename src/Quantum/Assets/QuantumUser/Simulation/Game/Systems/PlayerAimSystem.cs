@@ -10,6 +10,11 @@ namespace Quantum.QuantumUser.Simulation.Game.Systems
 
         public override void Update(Frame f, ref Filter filter)
         {
+            if (f.Has<Dead>(filter.Entity))
+            {
+                return;
+            }
+
             Input* input = default;
             if (f.Unsafe.TryGetPointer(filter.Entity, out PlayerLink* playerLink))
             {

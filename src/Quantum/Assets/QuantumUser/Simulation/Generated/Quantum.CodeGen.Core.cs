@@ -761,6 +761,24 @@ namespace Quantum {
         FP.Serialize(&p->RaycastOffset, serializer);
     }
   }
+  [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct RespawnTimer : Quantum.IComponent {
+    public const Int32 SIZE = 8;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(0)]
+    public FP TimeRemaining;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 13591;
+        hash = hash * 31 + TimeRemaining.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+        var p = (RespawnTimer*)ptr;
+        FP.Serialize(&p->TimeRemaining, serializer);
+    }
+  }
   public static unsafe partial class Constants {
   }
   public unsafe partial class Frame {
@@ -821,6 +839,8 @@ namespace Quantum {
       BuildSignalsArrayOnComponentRemoved<Quantum.PlayerLink>();
       BuildSignalsArrayOnComponentAdded<Quantum.PlayerWeapon>();
       BuildSignalsArrayOnComponentRemoved<Quantum.PlayerWeapon>();
+      BuildSignalsArrayOnComponentAdded<Quantum.RespawnTimer>();
+      BuildSignalsArrayOnComponentRemoved<Quantum.RespawnTimer>();
       BuildSignalsArrayOnComponentAdded<Transform2D>();
       BuildSignalsArrayOnComponentRemoved<Transform2D>();
       BuildSignalsArrayOnComponentAdded<Transform2DVertical>();
@@ -937,6 +957,7 @@ namespace Quantum {
       typeRegistry.Register(typeof(Quantum.Ptr), Quantum.Ptr.SIZE);
       typeRegistry.Register(typeof(QueryOptions), 2);
       typeRegistry.Register(typeof(RNGSession), RNGSession.SIZE);
+      typeRegistry.Register(typeof(Quantum.RespawnTimer), Quantum.RespawnTimer.SIZE);
       typeRegistry.Register(typeof(Shape2D), Shape2D.SIZE);
       typeRegistry.Register(typeof(Shape3D), Shape3D.SIZE);
       typeRegistry.Register(typeof(SpringJoint), SpringJoint.SIZE);
@@ -948,7 +969,7 @@ namespace Quantum {
       typeRegistry.Register(typeof(Quantum._globals_), Quantum._globals_.SIZE);
     }
     static partial void InitComponentTypeIdGen() {
-      ComponentTypeId.Reset(ComponentTypeId.BuiltInComponentCount + 7)
+      ComponentTypeId.Reset(ComponentTypeId.BuiltInComponentCount + 8)
         .AddBuiltInComponents()
         .Add<Quantum.Dead>(Quantum.Dead.Serialize, null, null, ComponentFlags.None)
         .Add<Quantum.Health>(Quantum.Health.Serialize, null, null, ComponentFlags.None)
@@ -957,6 +978,7 @@ namespace Quantum {
         .Add<Quantum.PlayerController>(Quantum.PlayerController.Serialize, null, null, ComponentFlags.None)
         .Add<Quantum.PlayerLink>(Quantum.PlayerLink.Serialize, null, null, ComponentFlags.None)
         .Add<Quantum.PlayerWeapon>(Quantum.PlayerWeapon.Serialize, null, null, ComponentFlags.None)
+        .Add<Quantum.RespawnTimer>(Quantum.RespawnTimer.Serialize, null, null, ComponentFlags.None)
         .Finish();
     }
     [Preserve()]

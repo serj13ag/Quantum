@@ -15,6 +15,11 @@ namespace Quantum.QuantumUser.Simulation.Game.Systems
 
         public override void Update(Frame f, ref Filter filter)
         {
+            if (f.Has<Dead>(filter.Entity))
+            {
+                return;
+            }
+
             if (filter.Weapon->Cooldown > 0)
             {
                 filter.Weapon->Cooldown -= f.DeltaTime;
@@ -56,6 +61,12 @@ namespace Quantum.QuantumUser.Simulation.Game.Systems
                 if (health->Current <= 0)
                 {
                     f.Add<Dead>(hitEntity);
+                    var respawn = new RespawnTimer
+                    {
+                        TimeRemaining = FP.FromFloat_UNSAFE(3f),
+                    };
+
+                    f.Set(hitEntity, respawn);
                 }
             }
         }
