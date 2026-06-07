@@ -1,5 +1,3 @@
-using Photon.Deterministic;
-
 namespace Quantum.QuantumUser.Simulation.Game.Systems
 {
     public unsafe class RespawnSetupSystem : SystemMainThread
@@ -15,9 +13,11 @@ namespace Quantum.QuantumUser.Simulation.Game.Systems
                     continue;
                 }
 
+                var respawnTime = f.RuntimeConfig.RespawnTime;
+
                 f.Add(entity, new RespawnTimer
                 {
-                    TimeRemaining = FP.FromFloat_UNSAFE(3),
+                    TimeRemaining = respawnTime,
                 });
             }
         }

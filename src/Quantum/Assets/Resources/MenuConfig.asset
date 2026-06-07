@@ -36,6 +36,25 @@ MonoBehaviour:
       SystemsConfig:
         Id:
           Value: 433558465366718662
+      RespawnTime:
+        RawValue: 196608
+      SpawnPoints:
+      - X:
+          RawValue: 0
+        Y:
+          RawValue: 0
+      - X:
+          RawValue: 65536
+        Y:
+          RawValue: 0
+      - X:
+          RawValue: 0
+        Y:
+          RawValue: 65536
+      - X:
+          RawValue: 65536
+        Y:
+          RawValue: 65536
   _machineId: {fileID: 0}
   _codeGenerator: {fileID: 0}
   DefaultScenePreview: {fileID: 0}

@@ -22,7 +22,12 @@ namespace Quantum.QuantumUser.Simulation.Game.Systems
             }
 
             filter.Health->Current = filter.Health->Max;
-            filter.Transform->Position = FPVector2.Zero;
+
+            var spawnPoints = f.RuntimeConfig.SpawnPoints;
+            var randomIndex = f.RNG->Next(0, spawnPoints.Length);
+            var spawnPoint = spawnPoints[randomIndex];
+
+            filter.Transform->Position = spawnPoint;
 
             f.Remove<Dead>(filter.Entity);
             f.Remove<RespawnTimer>(filter.Entity);
