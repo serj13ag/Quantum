@@ -14,6 +14,8 @@ namespace QuantumUser.View.Game
         {
             base.OnInitialize();
 
+            _line.enabled = false;
+
             QuantumEvent.Subscribe<EventShoot>(this, OnShoot);
         }
 
