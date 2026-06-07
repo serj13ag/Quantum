@@ -72,6 +72,12 @@ MonoBehaviour:
     StartDisabled: 0
     Children: []
   - SystemType:
+      AssemblyQualifiedName: Quantum.QuantumUser.Simulation.Game.Systems.ShootDamageSystem,
+        Quantum.Simulation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    SystemName: 
+    StartDisabled: 0
+    Children: []
+  - SystemType:
       AssemblyQualifiedName: Quantum.QuantumUser.Simulation.Game.Systems.RespawnSetupSystem,
         Quantum.Simulation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     SystemName: 
