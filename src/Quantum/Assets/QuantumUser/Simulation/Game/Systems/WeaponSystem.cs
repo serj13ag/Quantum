@@ -66,12 +66,6 @@ namespace Quantum.QuantumUser.Simulation.Game.Systems
                 if (health->Current <= 0)
                 {
                     f.Add<Dead>(hitEntity);
-                    var respawn = new RespawnTimer
-                    {
-                        TimeRemaining = FP.FromFloat_UNSAFE(3f),
-                    };
-
-                    f.Set(hitEntity, respawn);
 
                     f.Events.PlayerKilled(filter.Entity, hitEntity);
                 }
