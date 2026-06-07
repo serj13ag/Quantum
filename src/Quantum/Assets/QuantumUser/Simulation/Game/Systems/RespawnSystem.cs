@@ -1,5 +1,3 @@
-using Photon.Deterministic;
-
 namespace Quantum.QuantumUser.Simulation.Game.Systems
 {
     public unsafe class RespawnSystem : SystemMainThreadFilter<RespawnSystem.Filter>

@@ -5,8 +5,6 @@ namespace QuantumUser.View.Game
 {
     public class KillFeedView : MonoBehaviour
     {
-        [SerializeField] private GameViewContext _context;
-
         [SerializeField] private KillFeedItem _itemPrefab;
         [SerializeField] private Transform _container;
 
