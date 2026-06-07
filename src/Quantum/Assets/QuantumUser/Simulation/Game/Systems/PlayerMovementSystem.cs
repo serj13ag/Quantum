@@ -1,3 +1,5 @@
+using Photon.Deterministic;
+
 namespace Quantum.QuantumUser.Simulation.Game.Systems
 {
     public unsafe class PlayerMovementSystem : SystemMainThreadFilter<PlayerMovementSystem.Filter>
@@ -22,7 +24,13 @@ namespace Quantum.QuantumUser.Simulation.Game.Systems
                 input = f.GetPlayerInput(playerLink->PlayerRef);
             }
 
-            filter.Transform->Position += input->Move * filter.Controller->Speed * f.DeltaTime;
+            var moveInput = input->Move;
+            if (moveInput.SqrMagnitude > FP._1)
+            {
+                moveInput = moveInput.Normalized;
+            }
+
+            filter.Transform->Position += moveInput * filter.Controller->Speed * f.DeltaTime;
         }
     }
 }
