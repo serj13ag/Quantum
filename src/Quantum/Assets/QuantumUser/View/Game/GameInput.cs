@@ -1,5 +1,6 @@
 using Photon.Deterministic;
 using Quantum;
+using Quantum.QuantumUser.Simulation.Game;
 using UnityEngine;
 
 namespace QuantumUser.View.Game
@@ -11,6 +12,17 @@ namespace QuantumUser.View.Game
         private void OnEnable()
         {
             QuantumCallback.Subscribe(this, (CallbackPollInput callback) => PollInput(callback));
+        }
+
+        private void Update()
+        {
+            if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha1))
+            {
+                QuantumRunner.Default.Game.SendCommand(new ShootAllCommand()
+                {
+                    Damage = 50f.ToFP(),
+                });
+            }
         }
 
         private void PollInput(CallbackPollInput callback)

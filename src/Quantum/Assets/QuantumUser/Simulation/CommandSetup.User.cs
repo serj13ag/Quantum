@@ -1,4 +1,6 @@
-﻿namespace Quantum
+﻿using Quantum.QuantumUser.Simulation.Game;
+
+namespace Quantum
 {
     using System.Collections.Generic;
     using Photon.Deterministic;
@@ -9,6 +11,8 @@
         {
             // Add or remove commands to the collection.
             // factories.Add(new NavMeshAgentTestSystem.RunTest());
+
+            factories.Add(new ShootAllCommand());
         }
     }
 }
