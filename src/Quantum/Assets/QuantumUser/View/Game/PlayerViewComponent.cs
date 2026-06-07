@@ -19,9 +19,6 @@ namespace QuantumUser.View.Game
                 ViewContext.LocalPlayerTransform = transform;
             }
 
-            var playerData = frame.GetPlayerData(playerLink.PlayerRef);
-            ViewContext.Nicknames.Add(playerLink.PlayerRef, playerData.PlayerNickname);
-
             SetColors(playerLink.PlayerRef);
         }
 

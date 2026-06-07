@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Quantum;
 using UnityEngine;
 
@@ -28,7 +27,8 @@ namespace QuantumUser.View.Game
         private string GetPlayerNickname(Frame frame, EntityRef entityRef)
         {
             var killerLink = frame.Get<PlayerLink>(entityRef);
-            return _context.Nicknames.GetValueOrDefault(killerLink.PlayerRef, "Unknown");
+            var data = frame.GetPlayerData(killerLink.PlayerRef);
+            return data.PlayerNickname;
         }
     }
 }
