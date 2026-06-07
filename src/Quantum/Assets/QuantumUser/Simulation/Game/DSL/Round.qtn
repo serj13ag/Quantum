@@ -1,0 +1,5 @@
+singleton component Round
+{
+    FP TimeRemaining;
+    bool IsActive;
+}

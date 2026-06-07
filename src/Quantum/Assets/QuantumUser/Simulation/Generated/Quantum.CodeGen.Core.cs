@@ -779,13 +779,39 @@ namespace Quantum {
         FP.Serialize(&p->TimeRemaining, serializer);
     }
   }
+  [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct Round : Quantum.IComponentSingleton {
+    public const Int32 SIZE = 16;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(8)]
+    public FP TimeRemaining;
+    [FieldOffset(0)]
+    public QBoolean IsActive;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 18451;
+        hash = hash * 31 + TimeRemaining.GetHashCode();
+        hash = hash * 31 + IsActive.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+        var p = (Round*)ptr;
+        QBoolean.Serialize(&p->IsActive, serializer);
+        FP.Serialize(&p->TimeRemaining, serializer);
+    }
+  }
   public unsafe partial interface ISignalOnShoot : ISignal {
     void OnShoot(Frame f, EntityRef shooter, EntityRef target, FP Damage);
+  }
+  public unsafe partial interface ISignalOnRoundEnded : ISignal {
+    void OnRoundEnded(Frame f);
   }
   public static unsafe partial class Constants {
   }
   public unsafe partial class Frame {
     private ISignalOnShoot[] _ISignalOnShootSystems;
+    private ISignalOnRoundEnded[] _ISignalOnRoundEndedSystems;
     partial void AllocGen() {
       _globals = (_globals_*)Context.Allocator.AllocAndClear(sizeof(_globals_));
     }
@@ -798,6 +824,7 @@ namespace Quantum {
     partial void InitGen() {
       Initialize(this, this.SimulationConfig.Entities, 256);
       _ISignalOnShootSystems = BuildSignalsArray<ISignalOnShoot>();
+      _ISignalOnRoundEndedSystems = BuildSignalsArray<ISignalOnRoundEnded>();
       _ComponentSignalsOnAdded = new ComponentReactiveCallbackInvoker[ComponentTypeId.Type.Length];
       _ComponentSignalsOnRemoved = new ComponentReactiveCallbackInvoker[ComponentTypeId.Type.Length];
       BuildSignalsArrayOnComponentAdded<CharacterController2D>();
@@ -846,6 +873,8 @@ namespace Quantum {
       BuildSignalsArrayOnComponentRemoved<Quantum.PlayerWeapon>();
       BuildSignalsArrayOnComponentAdded<Quantum.RespawnTimer>();
       BuildSignalsArrayOnComponentRemoved<Quantum.RespawnTimer>();
+      BuildSignalsArrayOnComponentAdded<Quantum.Round>();
+      BuildSignalsArrayOnComponentRemoved<Quantum.Round>();
       BuildSignalsArrayOnComponentAdded<Transform2D>();
       BuildSignalsArrayOnComponentRemoved<Transform2D>();
       BuildSignalsArrayOnComponentAdded<Transform2DVertical>();
@@ -880,6 +909,15 @@ namespace Quantum {
           var s = array[i];
           if (_f.SystemIsEnabledInHierarchy((SystemBase)s)) {
             s.OnShoot(_f, shooter, target, Damage);
+          }
+        }
+      }
+      public void OnRoundEnded() {
+        var array = _f._ISignalOnRoundEndedSystems;
+        for (Int32 i = 0; i < array.Length; ++i) {
+          var s = array[i];
+          if (_f.SystemIsEnabledInHierarchy((SystemBase)s)) {
+            s.OnRoundEnded(_f);
           }
         }
       }
@@ -972,6 +1010,7 @@ namespace Quantum {
       typeRegistry.Register(typeof(QueryOptions), 2);
       typeRegistry.Register(typeof(RNGSession), RNGSession.SIZE);
       typeRegistry.Register(typeof(Quantum.RespawnTimer), Quantum.RespawnTimer.SIZE);
+      typeRegistry.Register(typeof(Quantum.Round), Quantum.Round.SIZE);
       typeRegistry.Register(typeof(Shape2D), Shape2D.SIZE);
       typeRegistry.Register(typeof(Shape3D), Shape3D.SIZE);
       typeRegistry.Register(typeof(SpringJoint), SpringJoint.SIZE);
@@ -983,7 +1022,7 @@ namespace Quantum {
       typeRegistry.Register(typeof(Quantum._globals_), Quantum._globals_.SIZE);
     }
     static partial void InitComponentTypeIdGen() {
-      ComponentTypeId.Reset(ComponentTypeId.BuiltInComponentCount + 8)
+      ComponentTypeId.Reset(ComponentTypeId.BuiltInComponentCount + 9)
         .AddBuiltInComponents()
         .Add<Quantum.Dead>(Quantum.Dead.Serialize, null, null, ComponentFlags.None)
         .Add<Quantum.Health>(Quantum.Health.Serialize, null, null, ComponentFlags.None)
@@ -993,6 +1032,7 @@ namespace Quantum {
         .Add<Quantum.PlayerLink>(Quantum.PlayerLink.Serialize, null, null, ComponentFlags.None)
         .Add<Quantum.PlayerWeapon>(Quantum.PlayerWeapon.Serialize, null, null, ComponentFlags.None)
         .Add<Quantum.RespawnTimer>(Quantum.RespawnTimer.Serialize, null, null, ComponentFlags.None)
+        .Add<Quantum.Round>(Quantum.Round.Serialize, null, null, ComponentFlags.Singleton)
         .Finish();
     }
     [Preserve()]

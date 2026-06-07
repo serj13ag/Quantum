@@ -36,6 +36,8 @@ MonoBehaviour:
       SystemsConfig:
         Id:
           Value: 433558465366718662
+      RoundTime:
+        RawValue: 655360
       RespawnTime:
         RawValue: 196608
       SpawnPoints:

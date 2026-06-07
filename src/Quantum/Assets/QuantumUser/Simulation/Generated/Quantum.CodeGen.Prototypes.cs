@@ -193,6 +193,23 @@ namespace Quantum.Prototypes {
         MaterializeUser(frame, ref result, in context);
     }
   }
+  [System.SerializableAttribute()]
+  [Quantum.Prototypes.Prototype(typeof(Quantum.Round))]
+  public unsafe partial class RoundPrototype : ComponentPrototype<Quantum.Round> {
+    public FP TimeRemaining;
+    public QBoolean IsActive;
+    partial void MaterializeUser(Frame frame, ref Quantum.Round result, in PrototypeMaterializationContext context);
+    public override Boolean AddToEntity(FrameBase f, EntityRef entity, in PrototypeMaterializationContext context) {
+        Quantum.Round component = default;
+        Materialize((Frame)f, ref component, in context);
+        return f.Set(entity, component) == SetResult.ComponentAdded;
+    }
+    public void Materialize(Frame frame, ref Quantum.Round result, in PrototypeMaterializationContext context = default) {
+        result.TimeRemaining = this.TimeRemaining;
+        result.IsActive = this.IsActive;
+        MaterializeUser(frame, ref result, in context);
+    }
+  }
 }
 #pragma warning restore 0109
 #pragma warning restore 1591

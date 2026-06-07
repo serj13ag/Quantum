@@ -89,3 +89,21 @@ MonoBehaviour:
     SystemName: 
     StartDisabled: 0
     Children: []
+  - SystemType:
+      AssemblyQualifiedName: Quantum.QuantumUser.Simulation.Game.Systems.RoundInitSystem,
+        Quantum.Simulation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    SystemName: 
+    StartDisabled: 0
+    Children: []
+  - SystemType:
+      AssemblyQualifiedName: Quantum.QuantumUser.Simulation.Game.Systems.RoundTimeSystem,
+        Quantum.Simulation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    SystemName: 
+    StartDisabled: 0
+    Children: []
+  - SystemType:
+      AssemblyQualifiedName: Quantum.QuantumUser.Simulation.Game.Systems.RoundRestartSystem,
+        Quantum.Simulation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    SystemName: 
+    StartDisabled: 0
+    Children: []

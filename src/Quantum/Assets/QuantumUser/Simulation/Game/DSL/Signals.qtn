@@ -1,1 +1,3 @@
 signal OnShoot(entity_ref shooter, entity_ref target, FP Damage);
+
+signal OnRoundEnded();
